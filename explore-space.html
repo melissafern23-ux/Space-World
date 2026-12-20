@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>SpaceWorld</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #17172e;
+            color: white;
+        }
+
+        /* Navigation using Flexbox */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 8%;
+            background-color: #252544;
+        }
+
+        nav h2 {
+            color: #c4a7ff;
+        }
+
+        nav ul {
+            display: flex;
+            gap: 20px;
+            list-style: none;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            color: #c4a7ff;
+        }
+
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .hero h1 {
+            color: #c4a7ff;
+            font-size: 38px;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            color: #ccccdf;
+            margin-bottom: 20px;
+        }
+
+        button {
+            background-color: #8064c8;
+            color: white;
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #a18ae8;
+        }
+
+        /* CSS Grid */
+        .container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+            padding: 30px 8%;
+        }
+
+        .card {
+            background-color: #252544;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-8px);
+            background-color: #34345c;
+        }
+
+        .card h3 {
+            color: #c4a7ff;
+            margin-bottom: 15px;
+        }
+
+        .card p {
+            color: #ccccdf;
+            line-height: 1.6;
+        }
+
+        /* Detail Page */
+        #details {
+            display: none;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        #details h1 {
+            color: #c4a7ff;
+            font-size: 40px;
+            margin-bottom: 20px;
+        }
+
+        #details p {
+            color: #ccccdf;
+            font-size: 18px;
+            margin-bottom: 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background-color: #252544;
+            color: #ccccdf;
+            margin-top: 30px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+
+        @media (max-width: 500px) {
+            .container {
+                grid-template-columns: 1fr;
+            }
+
+            nav ul {
+                gap: 12px;
+            }
+
+            .hero h1 {
+                font-size: 28px;
+            }
+        }
+
+#pageImage {
+    width: 80%;
+    max-width: 500px;
+    height: 300px;
+    object-fit: cover;
+    border-radius: 20px;
+    margin: 25px auto;
+    display: block;
+    box-shadow: 0 0 20px #8064c8;
+}
+
+#pageText h2 {
+    color: #c4a7ff;
+    margin: 20px;
+}
+
+#pageText h3 {
+    color: #a18ae8;
+    margin: 15px;
+}
+
+#pageText p {
+    margin-bottom: 20px;
+}
+
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <h2>✦ SpaceWorld</h2>
+
+        <ul>
+            <li><a href="#" onclick="home()">Home</a></li>
+            <li><a href="#explore">Explore</a></li>
+            <li><a href="#about">About</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="hero">
+        <h1>Explore the Universe 🌌</h1>
+        <p>Discover the beauty and mystery of the endless universe.</p>
+
+        <button onclick="showMessage()">Explore Now</button>
+    </section>
+
+    <div class="container" id="explore">
+
+        <div class="card" onclick="openPage('Galaxy')">
+            <h3>🌌 Galaxy</h3>
+            <p>Explore beautiful galaxies filled with stars.</p>
+        </div>
+
+        <div class="card" onclick="openPage('Planets')">
+            <h3>🪐 Planets</h3>
+            <p>Discover fascinating planets and their features.</p>
+        </div>
+
+        <div class="card" onclick="openPage('Moon')">
+            <h3>🌙 Moon</h3>
+            <p>Learn about the moon and its mysterious surface.</p>
+        </div>
+
+        <div class="card" onclick="openPage('Stars')">
+            <h3>⭐ Stars</h3>
+            <p>Explore the shining stars of the universe.</p>
+        </div>
+
+        <div class="card" onclick="openPage('Space Travel')">
+            <h3>🚀 Space Travel</h3>
+            <p>Discover rockets and space exploration.</p>
+        </div>
+
+        <div class="card" onclick="openPage('Comets')">
+            <h3>☄️ Comets</h3>
+            <p>Explore icy objects in our solar system.</p>
+        </div>
+
+    </div>
+<section id="details">
+
+    <h1 id="pageTitle"></h1>
+
+    <img id="pageImage" src="" width="300">
+
+    <p id="pageText"></p>
+
+    <button onclick="home()">← Back to Home</button>
+
+</section>
+ <footer id="footer">
+        <p>© 2026 SpaceWorld | Designed with 💜</p>
+    </footer>
+
+    <script>
+
+        function showMessage() {
+            alert("Welcome to SpaceWorld! 🌌");
+        }
+
+    
+
+function openPage(name) {
+
+    document.getElementById("hero").style.display = "none";
+    document.getElementById("explore").style.display = "none";
+    document.getElementById("details").style.display = "block";
+    document.getElementById("footer").style.display = "none";
+
+    document.getElementById("pageTitle").innerHTML = name;
+
+    let information = "";
+    let picture = "";
+
+    if (name == "Planets") {
+
+        information = `
+        <h2>Our Solar System</h2>
+
+        <p>Our solar system has eight planets.</p>
+
+        <h3>Mercury</h3>
+        <p>Mercury is the closest planet to the Sun.</p>
+
+        <h3>Venus</h3>
+        <p>Venus is the hottest planet in our solar system.</p>
+
+        <h3>Earth</h3>
+        <p>Earth is our home planet and supports life.</p>
+
+        <h3>Mars</h3>
+        <p>Mars is known as the Red Planet.</p>
+
+        <h3>Jupiter</h3>
+        <p>Jupiter is the largest planet.</p>
+
+        <h3>Saturn</h3>
+        <p>Saturn is famous for its beautiful rings.</p>
+
+        <h3>Uranus</h3>
+        <p>Uranus rotates on its side.</p>
+
+        <h3>Neptune</h3>
+        <p>Neptune is the farthest planet from the Sun.</p>
+        `;
+
+        picture = "planets.webp";
+    }
+
+    else if (name == "Galaxy") {
+
+        information = `
+        <h2>The Milky Way</h2>
+        <p>The Milky Way is our home galaxy.</p>
+        <p>It is a spiral galaxy containing billions of stars.</p>
+        <p>Our solar system is located in one of its spiral arms.</p>
+        `;
+
+        picture = "milky way.avif";
+    }
+
+    else if (name == "Moon") {
+
+        information = `
+        <h2>Earth's Natural Satellite</h2>
+        <p>The Moon revolves around Earth.</p>
+        <p>It has craters, mountains and plains.</p>
+        <p>The Moon reflects sunlight and has different phases.</p>
+        `;
+
+        picture = "moon.jpg";
+    }
+
+    else if (name == "Stars") {
+
+        information = `
+        <h2>What are Stars?</h2>
+        <p>Stars are huge balls of hot gases.</p>
+        <p>The Sun is the nearest star to Earth.</p>
+        <p>Stars produce their own light and heat.</p>
+        `;
+
+        picture = "stars.jpg";
+    }
+
+    else if (name == "Space Travel") {
+
+        information = `
+        <h2>Exploring Space</h2>
+        <p>Space travel helps humans explore the universe.</p>
+        <p>Rockets carry spacecraft beyond Earth.</p>
+        <p>Satellites help in communication and research.</p>
+        `;
+
+        picture = "space.jpg";
+    }
+
+    else if (name == "Comets") {
+
+        information = `
+        <h2>Icy Space Objects</h2>
+        <p>Comets are made of ice, dust and rocks.</p>
+        <p>They orbit around the Sun.</p>
+        <p>When they approach the Sun, they can form glowing tails.</p>
+        `;
+
+        picture = "comet.webp";
+    }
+
+    document.getElementById("pageText").innerHTML = information;
+
+    document.getElementById("pageImage").src = picture;
+
+    window.scrollTo(0, 0);
+}
+
+function home() {
+
+    document.getElementById("hero").style.display = "block";
+
+    document.getElementById("explore").style.display = "grid";
+
+    document.getElementById("details").style.display = "none";
+
+    document.getElementById("footer").style.display = "block";
+
+    window.scrollTo(0, 0);
+}
+
+
+
+    </script>
+
+</body>
+</html>
